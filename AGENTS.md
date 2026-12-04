@@ -141,10 +141,12 @@ repeat it — tag the commit you actually built from.
   small (allocate `Encoding.Default.GetBytes(dllName + '\0').Length` bytes and pass
   `LoadLibraryW` instead); it is not applied here because it has never been observed and
   changing the injection path is not free.
-- `launcher.exe` is started by name with `UseShellExecute = true`. It resolves because the
-  wrapper sits beside it. If you refactor to `FileName = Path.Combine(ExeDirectory(),
-  "launcher.exe")`, keep `UseShellExecute = true` so elevation/App Paths behaviour does not
-  change.
+- `launcher.exe` is started **by name** with `UseShellExecute = true`, so it resolves through
+  the shell's search order (the wrapper's working directory first), not from `ExeDirectory()`.
+  Running the wrapper from the game folder — what the README tells users to do — works. A
+  shortcut with a different "Start in" can fail to find `launcher.exe` even though the ini,
+  cache and DLL are still resolved correctly. If that is reported, the fix is
+  `FileName = Path.Combine(ExeDirectory(), "launcher.exe")`, keeping `UseShellExecute = true`.
 - Anti-virus will flag the injector. That is expected; the answer is documentation (source
   public, behaviour described) and Gitea hosting, not packing or obfuscation — obfuscation
   would make the detection worse and the project less defensible.
