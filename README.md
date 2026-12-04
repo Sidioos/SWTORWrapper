@@ -14,6 +14,9 @@ The fix itself is [SWTORFix](https://git.jedi95.com/jedi95/SWTORFix).
 It works the same as launching the game normally — the launcher still runs, you still log in,
 and the wrapper exits once the injection is done.
 
+Maintaining it — build, test matrix, release process, and the injection/cache invariants:
+[AGENTS.md](AGENTS.md).
+
 ## Configuration
 
 Optional `SWTORWrapper.ini` beside `SWTORWrapper.exe`:
