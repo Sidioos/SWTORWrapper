@@ -2,7 +2,9 @@
 
 Small launcher wrapper for Star Wars: The Old Republic. It starts the game launcher, waits for
 the client to appear, and injects `SWTORFix.dll` into it. Both client executables are supported:
-`swtor.exe` (DX9) and `swtor_RC2.exe`, the DX12 renderer client a recent patch added.
+`swtor.exe` (DX9) and `swtor_RC2.exe` (DX12). SWTOR 8.0 did not change either process name,
+so existing wrapper builds need no update; use a [SWTORFix](https://git.jedi95.com/jedi95/SWTORFix)
+release that supports the 8.0 build stamps (`swtor.exe` `0x6B1B5A10`, `swtor_RC2.exe` `0x6B1B5E06`).
 
 The fix itself is [SWTORFix](https://git.jedi95.com/jedi95/SWTORFix).
 
